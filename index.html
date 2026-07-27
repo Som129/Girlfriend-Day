@@ -876,20 +876,23 @@
         }).catch(() => {});
       }
     }
-    window.addEventListener('click', initAudioOnFirstTouch, { once: true });
-    window.addEventListener('touchstart', initAudioOnFirstTouch, { once: true });
 
-    function toggleMusic() {
-      if (bgMusic.paused) {
-        bgMusic.play();
-        document.getElementById('musicWidget').classList.add('playing');
-        document.getElementById('musicText').innerText = "Pause Music";
-      } else {
-        bgMusic.pause();
-        document.getElementById('musicWidget').classList.remove('playing');
-        document.getElementById('musicText').innerText = "Play Music";
-      }
+    async function toggleMusic() {
+  try {
+    if (bgMusic.paused) {
+      await bgMusic.play();
+      document.getElementById("musicWidget").classList.add("playing");
+      document.getElementById("musicText").innerText = "Pause Music";
+    } else {
+      bgMusic.pause();
+      document.getElementById("musicWidget").classList.remove("playing");
+      document.getElementById("musicText").innerText = "Play Music";
     }
+  } catch (err) {
+    console.error(err);
+    alert("Tap the music button again.");
+  }
+}
 
     // --- STARRY NIGHT CANVAS & PARTICLES ---
     const canvas = document.getElementById('particle-canvas');
