@@ -1050,13 +1050,21 @@
     let currentParaChar = 0;
 
     function openEnvelope() {
-      if (envelopeOpened) return;
-      envelopeOpened = true;
-      document.getElementById('envelopeWrapper').classList.add('open');
-      document.getElementById('envelopeHint').innerText = "Reading your love letter... ✨";
-      setTimeout(typeLetterParagraphs, 1000);
-    }
+  if (envelopeOpened) return;
 
+  // Start music when the envelope is opened
+  if (bgMusic.paused) {
+    bgMusic.play().then(() => {
+      document.getElementById("musicWidget").classList.add("playing");
+      document.getElementById("musicText").innerText = "Pause Music";
+    }).catch(err => console.log(err));
+  }
+
+  envelopeOpened = true;
+  document.getElementById('envelopeWrapper').classList.add('open');
+  document.getElementById('envelopeHint').innerText = "Reading your love letter... ✨";
+  setTimeout(typeLetterParagraphs, 1000);
+}
     function typeLetterParagraphs() {
       if (currentPara < customLetterParagraphs.length) {
         const fullText = customLetterParagraphs[currentPara];
