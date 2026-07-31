@@ -113,6 +113,28 @@
       border-color: rgba(255, 117, 143, 0.4);
     }
 
+    /* Star Map Photo Frame */
+    .photo-frame {
+      width: 100%;
+      max-width: 380px;
+      margin: 15px auto 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.02);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     /* 3D REALISTIC ENVELOPE DESIGN */
     .envelope-section {
       perspective: 1000px;
@@ -721,6 +743,14 @@
       <h3 style="color: var(--accent); font-weight: 600;">Today's Love Fortune 🌹</h3>
       <div class="stars">⭐⭐⭐⭐⭐</div>
       <div id="fortuneText" style="font-style: italic; color: #fff;">Loading your fortune...</div>
+    </div>
+
+    <!-- STAR MAP PHOTO CARD -->
+    <div class="glass-card">
+      <h3 style="color: var(--accent); font-weight: 600;">Our Star Map 🌌</h3>
+      <div class="photo-frame">
+        <img src="firstsky-agra-2026-05-21.png" alt="Star Map - May 21, 2026 Agra">
+      </div>
     </div>
 
     <!-- MEMORY TIMELINE -->
